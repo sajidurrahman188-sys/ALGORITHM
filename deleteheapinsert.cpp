@@ -1,0 +1,35 @@
+#include<bits/stdc++.h>
+using namespace std;
+void insert_heap(vector<int>&v,int val){
+  v.push_back(val);
+ int cur_idx=v.size()-1;
+ int par_idx=((cur_idx-1)/2);
+ while(cur_idx!=0){
+ if(v[par_idx]< v[cur_idx]){
+    swap(v[par_idx],v[cur_idx]);
+ }
+ else{
+    break;
+ }
+ par_idx=cur_idx;
+}
+void delete_heap(vector<int>&v){
+    v[0]=v.back();
+}
+}
+void print_heap(vector<int>v){
+    for(int x:v){
+        cout<<x;
+    }
+}
+int main(){
+    vector<int>v;
+    int n;
+    cin>>n;
+    for(int i=0;i<n;i++){
+        int val;
+        cin>>val;
+        insert_heap(v,val);
+    }
+    delete_heap(v);
+}
